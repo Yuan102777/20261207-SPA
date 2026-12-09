@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盛世企業融資 - 企業貸款方案專家</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <style>
+        :root {
+            --navy: #0B2342;
+            --navy-deep: #081833;
+            --navy-light: #15315c;
+            --gold: #D4A017;
+            --gold-light: #F0C75E;
+            --bg-soft: #F4F7FB;
+            --text-soft: #5A6B7D;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .bg-img { background-size: cover; background-position: center; }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--navy-deep);
+            font-weight: 700;
+            border: 2px solid var(--gold);
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        .btn-gold:hover { background-color: var(--gold-light); color: var(--navy-deep); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(212,160,23,0.35); }
+
+        .btn-outline-light-custom {
+            border: 1px solid #fff; color: #fff; border-radius: 6px; font-weight: 700; transition: 0.3s;
+        }
+        .btn-outline-light-custom:hover { background: #fff; color: var(--navy-deep); transform: translateY(-3px); }
+
+        .section-subtitle {
+            display: inline-block;
+            color: #B9850B;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+        .section-title { color: var(--navy); font-weight: 900; letter-spacing: 2px; }
+        .section-title span { color: var(--gold); }
+        .section-line {
+            width: 65px; height: 4px; border-radius: 10px; margin: 14px 0;
+            background: linear-gradient(to right, var(--gold), var(--gold-light));
+        }
+        .mx-auto-line { margin-left: auto; margin-right: auto; }
+
+        /* ===== 共用：人物示意圖 ===== */
+        .people-illo { display: block; }
+        .hero-people {
+            position: absolute; right: 4%; bottom: -6px; width: 230px; max-width: 26vw;
+            opacity: 0.16; color: #fff; z-index: 1; pointer-events: none;
+        }
+        .about-people {
+            position: absolute; right: -10px; bottom: -10px; width: 220px;
+            opacity: 0.12; color: #fff; z-index: 1; pointer-events: none;
+        }
+        .s08-people {
+            position: absolute; left: 10px; bottom: 0; width: 140px;
+            opacity: 0.18; color: #fff; z-index: 0; pointer-events: none;
+        }
+        .advisor-avatar .people-illo { width: 84px; height: 84px; color: rgba(212,160,23,0.85); position: relative; z-index: 1; }
+        .avatar-badge {
+            position: absolute; bottom: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%;
+            background: var(--gold); color: var(--navy-deep); display: flex; align-items: center; justify-content: center;
+            font-size: 13px; box-shadow: 0 3px 8px rgba(0,0,0,0.25); z-index: 2;
+        }
+
+        /* ===== s01 跑馬燈提示列 ===== */
+        #s01 { background-color: var(--navy-deep); overflow: hidden; }
+        #s01 .marquee-track {
+            display: inline-block; white-space: nowrap; padding-left: 100%;
+            animation: marquee 22s linear infinite;
+            color: #cfd9e6; font-size: 13px; letter-spacing: 1px;
+        }
+        #s01 .marquee-track i { color: var(--gold); margin: 0 8px 0 24px; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        #s01 .s01-social a { color: #cfd9e6; margin-left: 14px; transition: 0.3s; }
+        #s01 .s01-social a:hover { color: var(--gold); }
+
+        /* ===== s02 導覽列 ===== */
+        #s02 { background-color: var(--navy); transition: 0.3s; position: sticky; top: 0; z-index: 1030; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+        #s02 .navbar-brand { color: #fff; font-weight: 900; font-size: 22px; letter-spacing: 1px; }
+        #s02 .navbar-brand i { color: var(--gold); margin-right: 8px; }
+        #s02 .nav-link { color: #dbe3ee !important; font-weight: 500; transition: 0.3s; }
+        #s02 .nav-link:hover, #s02 .nav-link.active { color: var(--gold) !important; }
+
+        /* ===== s03 Hero Carousel ===== */
+        .hero-slide { height: 92vh; min-height: 620px; position: relative; display: flex; align-items: center; overflow: hidden; }
+        .hero-slide::before {
+            content: ""; position: absolute; inset: 0; z-index: 0;
+        }
+        .hero-pattern { position: absolute; inset: 0; opacity: 0.12; z-index: 0;
+            background-image: radial-gradient(circle at 20% 30%, #fff 0, transparent 2px),
+                               radial-gradient(circle at 60% 70%, #fff 0, transparent 2px),
+                               radial-gradient(circle at 85% 20%, #fff 0, transparent 2px);
+            background-size: 120px 120px;
+        }
+        .hero-slide.slide-1 { background: linear-gradient(120deg, rgba(8,24,51,0.88) 0%, rgba(11,35,66,0.82) 55%, rgba(29,77,133,0.75) 100%), url(image/1.jpg) center/cover no-repeat; }
+        .hero-slide.slide-2 { background: linear-gradient(120deg, rgba(8,24,51,0.88) 0%, rgba(26,58,99,0.8) 55%, rgba(44,107,79,0.75) 100%), url(image/4.jpg) center/cover no-repeat; }
+        .hero-slide.slide-3 { background: linear-gradient(120deg, rgba(8,24,51,0.88) 0%, rgba(70,48,107,0.8) 55%, rgba(122,74,158,0.72) 100%), url(image/7.jpg) center/cover no-repeat; }
+        .hero-ring { position: absolute; border-radius: 50%; border: 2px solid rgba(212,160,23,0.25); }
+        .hero-ring.r1 { width: 460px; height: 460px; right: -120px; top: -80px; }
+        .hero-ring.r2 { width: 300px; height: 300px; right: 10%; bottom: -100px; border-color: rgba(255,255,255,0.12); }
+        .hero-caption { position: relative; z-index: 2; color: #fff; max-width: 640px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(212,160,23,0.14); border: 1px solid var(--gold); color: var(--gold-light);
+            padding: 8px 18px; border-radius: 30px; font-size: 14px; font-weight: 700; letter-spacing: 1px;
+        }
+        .hero-title { font-size: clamp(32px, 4.4vw, 60px); font-weight: 900; line-height: 1.35; margin: 22px 0; text-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .hero-title span { color: var(--gold); }
+        .hero-desc { font-size: 18px; line-height: 1.9; color: #dce4ef; margin-bottom: 28px; }
+        .hero-ticker {
+            display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 10px 18px; margin-top: 10px;
+            backdrop-filter: blur(4px);
+        }
+        .flip-digits { display: inline-flex; gap: 3px; }
+        .flip-digit {
+            display: inline-block; width: 22px; height: 30px; line-height: 30px; text-align: center;
+            background: var(--navy-deep); color: var(--gold-light); font-weight: 900; border-radius: 4px;
+            overflow: hidden; position: relative; font-size: 18px;
+        }
+        .flip-digit span { display: block; transition: transform 0.5s cubic-bezier(.3,1.6,.6,1); }
+
+        /* ===== s04 關於我們 / 數字 ===== */
+        #s04 { background-color: var(--bg-soft); overflow: hidden; }
+        #s04 .about-image { position: relative; min-height: 640px; background: linear-gradient(160deg, rgba(8,24,51,0.86), rgba(21,49,92,0.8)), url(image/2.jpg) center/cover no-repeat; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        #s04 .about-image .deco-circle { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); }
+        #s04 .about-image .dc1 { width: 420px; height: 420px; }
+        #s04 .about-image .dc2 { width: 280px; height: 280px; }
+        #s04 .about-image-content { position: relative; z-index: 2; color: #fff; text-align: center; padding: 30px; }
+        #s04 .about-image-content .display-4 { color: var(--gold); letter-spacing: 3px; font-weight: 900; }
+        #s04 .about-content { padding: 60px 50px; }
+        #s04 .about-description { font-size: 17px; line-height: 1.95; color: var(--text-soft); letter-spacing: 0.5px; }
+        #s04 .about-description p { margin-bottom: 12px; }
+
+        .achievement-item {
+            position: relative; height: 100%; padding: 25px 10px; background: #fff;
+            border: 1px solid rgba(8,18,36,0.08); border-bottom: 4px solid var(--gold); border-radius: 10px;
+            text-align: center; box-shadow: 0 5px 20px rgba(8,18,36,0.06); transition: 0.3s;
+        }
+        .achievement-item:hover { transform: translateY(-8px); background: var(--navy); box-shadow: 0 10px 25px rgba(8,18,36,0.2); }
+        .achievement-icon { font-size: 32px; color: #B9850B; margin-bottom: 14px; transition: 0.3s; }
+        .achievement-title { font-size: 15px; font-weight: 700; color: var(--text-soft); margin-bottom: 8px; transition: 0.3s; }
+        .achievement-number { font-size: clamp(28px, 3vw, 44px); font-weight: 900; color: var(--navy); transition: 0.3s; }
+        .achievement-unit { font-size: 16px; font-weight: 500; }
+        .achievement-item:hover .achievement-icon, .achievement-item:hover .achievement-number { color: var(--gold); }
+        .achievement-item:hover .achievement-title { color: #fff; }
+
+        /* ===== 圓環進度（第二種數字動畫）===== */
+        .gauge-wrap { text-align: center; padding: 10px; }
+        .gauge-svg circle { fill: none; stroke-width: 10; }
+        .gauge-bg { stroke: rgba(255,255,255,0.12); }
+        .gauge-fg { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1); }
+        .gauge-value { font-size: 26px; font-weight: 900; fill: #fff; }
+        .gauge-label { color: #dce4ef; font-size: 14px; margin-top: 10px; font-weight: 700; letter-spacing: 1px; }
+
+        #s04b { background: linear-gradient(120deg, rgba(8,24,51,0.9), rgba(11,35,66,0.86)), url(image/5.jpg) center/cover no-repeat; padding: 60px 0; }
+
+        /* ===== s05 核心價值 ===== */
+        #s05 { background: linear-gradient(160deg, rgba(255,255,255,0.93), rgba(244,247,251,0.9)), url(image/9.jpg) center/cover no-repeat; background-color: #fff; padding: 85px 0; }
+        .value-card { padding: 40px 25px; background: var(--bg-soft); border-radius: 18px; border-bottom: 4px solid var(--gold); transition: 0.35s; height: 100%; }
+        .value-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(8,18,36,0.12); background: #fff; }
+        .value-card i { font-size: 44px; color: var(--gold); margin-bottom: 18px; }
+
+        /* ===== s06 經營理念 ===== */
+        #s06 { position: relative; background-color: #fff; overflow: hidden; }
+        #s06 .s06-image { left: 0; width: 41.666667%; background: linear-gradient(150deg, rgba(11,35,66,0.82), rgba(29,77,133,0.75)), url(image/10.jpg) center/cover no-repeat; display: flex; align-items: center; justify-content: center; }
+        #s06 .s06-image svg { width: 210px; height: 180px; color: rgba(255,255,255,0.28); }
+        #s06 .s06-content { position: relative; z-index: 2; padding-left: 45px; padding-right: 30px; }
+        #s06 .s06-description { font-size: 16px; line-height: 2.1; color: var(--text-soft); text-align: justify; margin-top: 25px; }
+        #s06 .s06-card { position: relative; padding: 30px 25px; background: var(--bg-soft); border-radius: 15px; border-bottom: 4px solid var(--gold); transition: 0.3s; height: 100%; }
+        #s06 .s06-card:hover { transform: translateY(-8px); background: #FFF7E6; box-shadow: 0 10px 25px rgba(180,130,10,0.12); }
+        #s06 .s06-card-number { color: rgba(212,160,23,0.3); font-size: 42px; font-weight: 900; margin-bottom: 14px; }
+        #s06 .s06-card-title { color: #B9850B; font-size: 19px; font-weight: 800; margin-bottom: 12px; }
+        #s06 .s06-card p { color: var(--text-soft); font-size: 14px; line-height: 1.9; margin-bottom: 0; }
+
+        /* ===== s07 顧問團隊 ===== */
+        #s07 { background-color: var(--bg-soft); padding: 85px 0; }
+        .advisor-card { display: flex; align-items: stretch; height: 100%; padding: 18px; background: #fff;
+            border: 1px solid rgba(8,18,36,0.08); border-radius: 16px; border-bottom: 4px solid var(--gold);
+            box-shadow: 0 5px 20px rgba(8,18,36,0.06); transition: 0.35s; }
+        .advisor-card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 15px 35px rgba(8,18,36,0.14); }
+        .advisor-avatar { flex: 0 0 38%; min-height: 230px; border-radius: 12px; position: relative; overflow: hidden;
+            background: linear-gradient(160deg, var(--navy), var(--navy-light)); display: flex; align-items: center; justify-content: center; }
+        .advisor-content { flex: 1; padding: 15px 10px 15px 22px; }
+        .advisor-role { color: #B9850B; font-size: 12px; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; }
+        .advisor-name { color: var(--navy); font-size: 22px; font-weight: 900; margin-bottom: 10px; }
+        .advisor-line { width: 35px; height: 3px; background: var(--gold); border-radius: 5px; margin-bottom: 14px; transition: width 0.3s; }
+        .advisor-card:hover .advisor-line { width: 65px; }
+        .advisor-intro { color: var(--text-soft); font-size: 14px; line-height: 1.8; margin-bottom: 14px; }
+        .advisor-skills { list-style: none; padding: 0; margin: 0; }
+        .advisor-skills li { display: flex; gap: 8px; color: var(--navy-light); font-size: 13px; font-weight: 500; line-height: 1.7; margin-bottom: 6px; }
+        .advisor-skills li i { color: var(--gold); font-size: 13px; margin-top: 4px; }
+
+        /* ===== s08 方案介紹 ===== */
+        #s08 { position: relative; background-color: #fff; overflow: hidden; }
+        #s08 .s08-content { padding: 70px 50px 70px 0; }
+        #s08 .s08-image { position: absolute; top: 0; right: 0; bottom: 0; width: 41.666667%;
+            background: linear-gradient(170deg, rgba(8,24,51,0.86), rgba(44,107,79,0.78)), url(image/3.jpg) center/cover no-repeat; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        #s08 .s08-image-content { position: relative; z-index: 1; color: #fff; text-align: center; padding: 0 40px; }
+        #s08 .s08-image-content i { font-size: 60px; color: var(--gold); margin-bottom: 20px; }
+        #s08 .s08-image-title { font-size: clamp(26px, 2.6vw, 38px); font-weight: 900; letter-spacing: 2px; line-height: 1.5; }
+        #s08 .s08-image-line { width: 60px; height: 4px; background: var(--gold); border-radius: 10px; margin: 22px auto; }
+        #s08 .s08-description { color: var(--text-soft); font-size: 16px; line-height: 2; margin-bottom: 22px; }
+        .s08-tag { display: inline-flex; align-items: center; background: #FFF4DD; color: #B9850B; border: 1px solid rgba(212,160,23,0.35);
+            border-radius: 30px; padding: 7px 15px; font-size: 13px; font-weight: 700; transition: 0.3s; }
+        .s08-tag:hover { background: var(--gold); color: var(--navy-deep); transform: translateY(-3px); }
+        .s08-program-name { background: linear-gradient(135deg, var(--navy-deep), var(--navy-light)); color: #fff; padding: 18px 20px;
+            border-radius: 8px; border-left: 5px solid var(--gold); font-size: 20px; font-weight: 800; margin-bottom: 22px; }
+        .s08-program-name i { color: var(--gold); }
+        .s08-details > dt { color: var(--navy-light); font-size: 15px; font-weight: 800; padding: 14px 0; border-bottom: 1px solid #e9edf2; }
+        .s08-details > dt i { width: 20px; color: var(--gold); margin-right: 4px; }
+        .s08-details > dd { color: var(--text-soft); font-size: 15px; line-height: 1.9; padding: 14px 0; margin: 0; border-bottom: 1px solid #e9edf2; }
+        .s08-hours { color: #B9850B; font-size: 26px; font-weight: 900; margin-right: 5px; }
+        .s08-price-box { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+            background: #FFF7E6; padding: 25px; border: 1px solid rgba(212,160,23,0.3); border-left: 5px solid var(--gold); border-radius: 12px; }
+        .s08-price-label { color: var(--navy-light); font-size: 16px; font-weight: 800; margin-bottom: 5px; }
+        .s08-original-price { color: #888; font-size: 14px; text-decoration: line-through; }
+        .s08-price { color: #B9850B; font-size: clamp(32px, 3.6vw, 46px); font-weight: 900; }
+        .s08-price span { font-size: 18px; }
+        .s08-price small { font-size: 15px; font-weight: 500; }
+
+        /* ===== s09 表單 / 虛擬地圖 ===== */
+        #s09 { background: linear-gradient(160deg, rgba(244,247,251,0.93), rgba(244,247,251,0.88)), url(image/6.jpg) center/cover no-repeat; background-color: var(--bg-soft); padding: 85px 0; }
+        #s09 .map-wrap { border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(8,18,36,0.1); background: #eef2f7; min-height: 420px; }
+        #s09 .map-wrap svg { width: 100%; height: 100%; display: block; min-height: 420px; }
+        #s09 .form-card { background: #fff; border-radius: 14px; padding: 35px; box-shadow: 0 10px 30px rgba(8,18,36,0.08); height: 100%; }
+
+        /* ===== s10 客戶見證 ===== */
+        #s10 { background: linear-gradient(160deg, rgba(8,24,51,0.93), rgba(11,35,66,0.9)), url(image/8.jpg) center/cover no-repeat; background-color: var(--navy-deep); padding: 85px 0; overflow: hidden; }
+        .testi-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-top: 4px solid var(--gold);
+            border-radius: 12px; padding: 32px; height: 100%; transition: 0.3s; color: #dce4ef; }
+        .testi-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.08); }
+        .testi-badge { display: inline-block; background: var(--gold); color: var(--navy-deep); padding: 5px 13px; border-radius: 30px;
+            font-size: 12px; font-weight: 800; margin-bottom: 16px; }
+        .testi-quote { font-size: 15px; line-height: 1.9; color: #e8edf4; margin-bottom: 18px; }
+        .testi-avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--navy-light); display: flex; align-items: center; justify-content: center; color: var(--gold); font-weight: 900; }
+        .testi-name { font-weight: 800; color: #fff; font-size: 14px; }
+        .testi-company { font-size: 12px; color: #9fb0c3; }
+
+        /* ===== s11 footer ===== */
+        #s11 { background-color: var(--navy-deep); padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+        #s11 .footer-disclaimer { color: #8798ab; font-size: 12px; line-height: 1.8; }
+        #s11 .nav-link { color: #cfd9e6; }
+        #s11 .nav-link:hover { color: var(--gold); }
+
+        /* 滾動淡入（第三種動畫手法：vanilla IntersectionObserver，不靠 wow.js）*/
+        .reveal-up { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-up.is-visible { opacity: 1; transform: translateY(0); }
+
+        /* modal 美化 */
+        .modal-content { border: none; border-radius: 16px; overflow: hidden; }
+        .modal-header.bg-navy { background: var(--navy); color: #fff; }
+        .modal-header.bg-navy .btn-close { filter: invert(1); }
+        #leadModal .modal-header.bg-navy { background: linear-gradient(120deg, rgba(8,24,51,0.82), rgba(11,35,66,0.76)), url(image/9.jpg) center/cover no-repeat; }
+        #calcModal .modal-header.bg-navy { background: linear-gradient(120deg, rgba(8,24,51,0.82), rgba(11,35,66,0.76)), url(image/6.jpg) center/cover no-repeat; }
+
+        .range-value { font-weight: 900; color: var(--navy); }
+        .calc-result { background: var(--bg-soft); border-radius: 12px; padding: 20px; text-align: center; }
+        .calc-result .num { font-size: 32px; font-weight: 900; color: #B9850B; }
+
+        @media screen and (max-width: 767px) {
+            .hero-slide { height: auto; min-height: 560px; padding: 120px 0 70px; }
+            .hero-people { display: none; }
+            #s04 .about-image { min-height: 320px; }
+            #s06 .s06-image { display: none !important; }
+            #s06 .s06-content { padding: 45px 20px !important; }
+            #s08 .s08-image { position: relative; width: 100%; height: 260px; order: -1; }
+            #s08 .s08-content { padding: 40px 20px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-up { transition: none; opacity: 1; transform: none; }
+            #s01 .marquee-track { animation: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- s01 跑馬燈與社群 -->
+    <section id="s01" class="py-2">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="overflow-hidden" style="max-width: 70%;">
+                <span class="marquee-track">
+                    <i class="fa-solid fa-circle-check"></i>企業週轉金最快 3 個工作天核准
+                    <i class="fa-solid fa-circle-check"></i>免費試算、免費諮詢、不成交不收費
+                    <i class="fa-solid fa-circle-check"></i>合法立案融資顧問公司・個資嚴密保護
+                </span>
+            </div>
+            <div class="s01-social">
+                <i class="fa-solid fa-phone"></i> <span class="text-white small me-3">0800-123-456</span>
+                <a href="#"><i class="fa-brands fa-line fa-lg"></i></a>
+                <a href="#"><i class="fa-brands fa-square-facebook fa-lg"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- s02 導覽列 -->
+    <section id="s02">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container-fluid px-0">
+                    <a class="navbar-brand" href="#"><i class="fa-solid fa-building-columns"></i>盛世企業融資</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarMain">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                            <li class="nav-item"><a class="nav-link active" href="#s03">首頁</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s04">關於我們</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s08">資金方案</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s07">顧問團隊</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s10">客戶見證</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s09">聯絡我們</a></li>
+                        </ul>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-outline-light-custom btn-sm px-3" data-bs-toggle="modal" data-bs-target="#calcModal">
+                                <i class="fa-solid fa-calculator me-1"></i>貸款試算
+                            </button>
+                            <button class="btn btn-gold btn-sm px-3 wow animate__heartBeat" data-wow-delay="1s" data-wow-iteration="3"
+                                data-bs-toggle="modal" data-bs-target="#leadModal">
+                                <i class="fa-solid fa-comments me-1"></i>免費諮詢
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </section>
+
+    <!-- leadModal 免費資金諮詢 彈跳表單01 -->
+    <div class="modal fade" id="leadModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-navy">
+                    <h5 class="modal-title"><i class="fa-solid fa-comments me-2"></i>免費資金方案諮詢</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="leadForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">公司名稱</label>
+                                <input type="text" class="form-control" required placeholder="請輸入公司名稱">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">聯絡人姓名</label>
+                                <input type="text" class="form-control" required placeholder="請輸入姓名">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">聯絡電話</label>
+                                <input type="tel" class="form-control" required placeholder="0912-345-678">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">資金需求類型</label>
+                                <select class="form-select">
+                                    <option>企業週轉金</option>
+                                    <option>設備融資</option>
+                                    <option>應收帳款融資</option>
+                                    <option>其他資金需求</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">預估需求金額（新台幣／萬元）</label>
+                                <input type="number" class="form-control" min="50" max="2000" step="50" placeholder="例如：300">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">備註說明</label>
+                                <textarea class="form-control" rows="2" placeholder="簡述您的資金需求或問題"></textarea>
+                            </div>
+                            <div class="col-12 form-check">
+                                <input type="checkbox" class="form-check-input" id="leadAgree" required>
+                                <label class="form-check-label small text-muted" for="leadAgree">我已詳閱並同意個人資料蒐集與利用聲明</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-gold" id="leadSubmitBtn"><i class="fa-solid fa-paper-plane me-1"></i>送出諮詢</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- calcModal 貸款試算機 彈跳表單02 -->
+    <div class="modal fade" id="calcModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-navy">
+                    <h5 class="modal-title"><i class="fa-solid fa-calculator me-2"></i>企業貸款快速試算機</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-7">
+                            <div class="mb-4">
+                                <label class="form-label d-flex justify-content-between">貸款金額（萬元）<span class="range-value" id="calcAmountLabel">300</span></label>
+                                <input type="range" class="form-range" id="calcAmount" min="50" max="2000" step="50" value="300">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label d-flex justify-content-between">貸款年限（年）<span class="range-value" id="calcYearsLabel">5</span></label>
+                                <input type="range" class="form-range" id="calcYears" min="1" max="10" step="1" value="5">
+                            </div>
+                            <div class="mb-1">
+                                <label class="form-label d-flex justify-content-between">預估年利率（%）<span class="range-value" id="calcRateLabel">3.5</span></label>
+                                <input type="range" class="form-range" id="calcRate" min="1.5" max="8" step="0.1" value="3.5">
+                            </div>
+                            <p class="text-muted small mt-3 mb-0">＊試算結果僅供參考，實際核貸利率與額度依個別信用及財務狀況核定。</p>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="calc-result h-100 d-flex flex-column justify-content-center">
+                                <div class="text-muted small mb-1">預估每月還款金額</div>
+                                <div class="num"><span id="calcMonthly">5,460</span> 元</div>
+                                <hr>
+                                <div class="text-muted small mb-1">預估總還款金額</div>
+                                <div class="fw-bold text-navy" id="calcTotal" style="color:var(--navy);">327,600 元</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+                    <button type="button" class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#leadModal" data-bs-dismiss="modal">
+                        <i class="fa-solid fa-user-tie me-1"></i>預約專人諮詢
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- s03 Hero Carousel -->
+    <section id="s03">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+                    <div class="hero-slide slide-1">
+                        <div class="hero-pattern"></div>
+                        <div class="hero-ring r1"></div>
+                        <div class="hero-ring r2"></div>
+                        <svg class="hero-people people-illo" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                            <circle cx="66" cy="34" r="28"/>
+                            <path d="M66 70c-28 0-46 24-46 70v80h92v-80c0-46-18-70-46-70z"/>
+                            <path d="M18 150c-10 4-16 12-16 24v20h24v-44z"/>
+                            <rect x="0" y="150" width="34" height="26" rx="4"/>
+                        </svg>
+                        <div class="container">
+                            <div class="hero-caption wow animate__zoomIn" data-wow-duration="1.5s" data-wow-delay="0.1s">
+                                <span class="hero-badge"><i class="fa-solid fa-building-columns"></i>2026 企業資金方案｜限時優惠利率</span>
+                                <h2 class="hero-title">企業週轉金方案<br><span>最快 3 天完成核貸</span></h2>
+                                <p class="hero-desc">免擔保、免跑三點半，專屬顧問一對一規劃還款方式，協助中小企業掌握資金調度的黃金時機。</p>
+                                <div class="d-flex flex-wrap gap-3 mb-3">
+                                    <button class="btn btn-gold px-4 py-2" data-bs-toggle="modal" data-bs-target="#leadModal">
+                                        <i class="fa-solid fa-user-plus me-2"></i>立即免費諮詢
+                                    </button>
+                                    <a href="#s08" class="btn btn-outline-light-custom px-4 py-2">
+                                        了解方案內容<i class="fa-solid fa-arrow-right ms-2"></i>
+                                    </a>
+                                </div>
+                                <div class="hero-ticker">
+                                    <i class="fa-solid fa-chart-line text-warning"></i>
+                                    <span class="text-light small">今日已成功核准</span>
+                                    <span class="flip-digits" id="heroFlip">
+                                        <span class="flip-digit"><span>0</span></span>
+                                        <span class="flip-digit"><span>0</span></span>
+                                        <span class="flip-digit"><span>0</span></span>
+                                    </span>
+                                    <span class="text-light small">件</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="hero-slide slide-2">
+                        <div class="hero-pattern"></div>
+                        <div class="hero-ring r1"></div>
+                        <svg class="hero-people people-illo" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                            <circle cx="60" cy="34" r="28"/>
+                            <path d="M60 70c-28 0-46 24-46 70v80h92v-80c0-46-18-70-46-70z"/>
+                            <path d="M96 80c18-10 34-28 40-46l14 8c-8 22-26 44-46 56z"/>
+                        </svg>
+                        <div class="container">
+                            <div class="hero-caption wow animate__zoomIn" data-wow-duration="1.5s" data-wow-delay="0.1s">
+                                <span class="hero-badge"><i class="fa-solid fa-truck-ramp-box"></i>設備融資購置方案</span>
+                                <h2 class="hero-title">設備融資購置<br><span>助您升級產能不卡關</span></h2>
+                                <p class="hero-desc">機台、設備、車輛皆可承做，貸款成數最高達 9 成，分期年限彈性配置，讓擴廠計畫如期啟動。</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <button class="btn btn-gold px-4 py-2" data-bs-toggle="modal" data-bs-target="#calcModal">
+                                        <i class="fa-solid fa-calculator me-2"></i>立即試算額度
+                                    </button>
+                                    <a href="#s08" class="btn btn-outline-light-custom px-4 py-2">了解方案內容<i class="fa-solid fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="hero-slide slide-3">
+                        <div class="hero-pattern"></div>
+                        <div class="hero-ring r2"></div>
+                        <svg class="hero-people people-illo" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                            <circle cx="60" cy="34" r="28"/>
+                            <path d="M60 70c-28 0-46 24-46 70v80h92v-80c0-46-18-70-46-70z"/>
+                            <rect x="78" y="110" width="30" height="40" rx="2"/>
+                            <rect x="84" y="118" width="18" height="3"/>
+                            <rect x="84" y="128" width="18" height="3"/>
+                            <rect x="84" y="138" width="12" height="3"/>
+                        </svg>
+                        <div class="container">
+                            <div class="hero-caption wow animate__zoomIn" data-wow-duration="1.5s" data-wow-delay="0.1s">
+                                <span class="hero-badge"><i class="fa-solid fa-file-invoice-dollar"></i>應收帳款融資方案</span>
+                                <h2 class="hero-title">應收帳款融資<br><span>加速現金流轉不卡帳</span></h2>
+                                <p class="hero-desc">以合法應收帳款作為融資依據，最快 48 小時撥款，有效縮短收款天期，讓營運資金更靈活。</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <button class="btn btn-gold px-4 py-2" data-bs-toggle="modal" data-bs-target="#leadModal">
+                                        <i class="fa-solid fa-user-plus me-2"></i>立即免費諮詢
+                                    </button>
+                                    <a href="#s08" class="btn btn-outline-light-custom px-4 py-2">了解方案內容<i class="fa-solid fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- s04 關於我們 + 數字動畫(counterUp2) -->
+    <section id="s04">
+        <div class="row g-0">
+            <div class="col-md-4 about-image">
+                <div class="deco-circle dc1"></div>
+                <div class="deco-circle dc2"></div>
+                <svg class="about-people people-illo" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                    <circle cx="60" cy="34" r="28"/>
+                    <path d="M60 70c-28 0-46 24-46 70v80h92v-80c0-46-18-70-46-70z"/>
+                    <path d="M18 150c-10 4-16 12-16 24v20h24v-44z"/>
+                    <rect x="0" y="150" width="34" height="26" rx="4"/>
+                </svg>
+                <div class="about-image-content">
+                    <i class="fa-solid fa-building-columns fa-4x mb-3" style="color: var(--gold);"></i>
+                    <div class="display-4">SINCE 2012</div>
+                    <div class="h4 mt-2">值得信賴的企業資金夥伴</div>
+                </div>
+            </div>
+            <div class="col-md-8 about-content">
+                <div class="section-subtitle"><i class="fa-solid fa-circle-info me-2"></i>ABOUT US — 關於我們</div>
+                <div class="section-title h2">自西元 2012 年起</div>
+                <div class="section-title h2 mb-4">深耕企業金融・<span>成就資金調度專家</span></div>
+                <div class="about-description">
+                    <p>盛世企業融資自 2012 年成立以來，專注於提供中小企業多元化的資金解決方案，協助客戶跨越融資門檻，掌握成長契機。</p>
+                    <p>服務範疇涵蓋企業週轉金、設備融資、應收帳款融資及不動產增貸等，透過與多家銀行及金融機構合作，為客戶量身規劃最適方案。</p>
+                    <p>團隊由具備金融與風險管理實務經驗的顧問組成，秉持合規、透明的原則，協助客戶在最短時間內完成資金部署。</p>
+                    <p>我們相信穩健的資金規劃是企業成長的根基，持續以專業與誠信，陪伴每一位客戶開創更穩固的事業版圖。</p>
+                </div>
+
+                <div class="row g-3 mt-4">
+                    <div class="col-6 col-lg-3 reveal-up">
+                        <div class="achievement-item">
+                            <i class="fa-solid fa-building achievement-icon"></i>
+                            <div class="achievement-title">累計服務企業</div>
+                            <div class="achievement-number"><span class="counter01">3200</span><span class="achievement-unit">家</span></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3 reveal-up">
+                        <div class="achievement-item">
+                            <i class="fa-solid fa-sack-dollar achievement-icon"></i>
+                            <div class="achievement-title">累計放款金額</div>
+                            <div class="achievement-number"><span class="counter02">85</span><span class="achievement-unit">億+</span></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3 reveal-up">
+                        <div class="achievement-item">
+                            <i class="fa-solid fa-clock achievement-icon"></i>
+                            <div class="achievement-title">平均撥款天數</div>
+                            <div class="achievement-number"><span class="counter03">3</span><span class="achievement-unit">天</span></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3 reveal-up">
+                        <div class="achievement-item">
+                            <i class="fa-solid fa-award achievement-icon"></i>
+                            <div class="achievement-title">客戶滿意度</div>
+                            <div class="achievement-number"><span class="counter04">97</span><span class="achievement-unit">%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s04b 圓環數字動畫（第二種數字啟動動畫） -->
+    <section id="s04b">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3">
+                    <div class="gauge-wrap">
+                        <svg class="gauge-svg" width="130" height="130" viewBox="0 0 130 130">
+                            <circle class="gauge-bg" cx="65" cy="65" r="54"></circle>
+                            <circle class="gauge-fg" data-pct="92" cx="65" cy="65" r="54" stroke-dasharray="339" stroke-dashoffset="339" transform="rotate(-90 65 65)"></circle>
+                            <text x="65" y="72" text-anchor="middle" class="gauge-value">0%</text>
+                        </svg>
+                        <div class="gauge-label">貸款核准率</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gauge-wrap">
+                        <svg class="gauge-svg" width="130" height="130" viewBox="0 0 130 130">
+                            <circle class="gauge-bg" cx="65" cy="65" r="54"></circle>
+                            <circle class="gauge-fg" data-pct="99" cx="65" cy="65" r="54" stroke-dasharray="339" stroke-dashoffset="339" transform="rotate(-90 65 65)"></circle>
+                            <text x="65" y="72" text-anchor="middle" class="gauge-value">0%</text>
+                        </svg>
+                        <div class="gauge-label">準時撥款率</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gauge-wrap">
+                        <svg class="gauge-svg" width="130" height="130" viewBox="0 0 130 130">
+                            <circle class="gauge-bg" cx="65" cy="65" r="54"></circle>
+                            <circle class="gauge-fg" data-pct="88" cx="65" cy="65" r="54" stroke-dasharray="339" stroke-dashoffset="339" transform="rotate(-90 65 65)"></circle>
+                            <text x="65" y="72" text-anchor="middle" class="gauge-value">0%</text>
+                        </svg>
+                        <div class="gauge-label">客戶續約率</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gauge-wrap">
+                        <svg class="gauge-svg" width="130" height="130" viewBox="0 0 130 130">
+                            <circle class="gauge-bg" cx="65" cy="65" r="54"></circle>
+                            <circle class="gauge-fg" data-pct="95" cx="65" cy="65" r="54" stroke-dasharray="339" stroke-dashoffset="339" transform="rotate(-90 65 65)"></circle>
+                            <text x="65" y="72" text-anchor="middle" class="gauge-value">0%</text>
+                        </svg>
+                        <div class="gauge-label">免擔保承作率</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s05 核心價值 -->
+    <section id="s05">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-subtitle">OUR CORE VALUES</div>
+                <h2 class="section-title">我們的核心價值</h2>
+                <div class="section-line mx-auto-line"></div>
+                <p class="text-secondary">以專業為本，以客戶為核心，陪伴每一位企業主穩健前行。</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 wow animate__fadeInUp" data-wow-delay="0s">
+                    <div class="value-card text-center">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <div class="h4 fw-bold my-3" style="color: var(--navy);">專業審核</div>
+                        <p class="text-secondary lh-lg">結合財務分析與產業經驗，為每一筆案件量身評估，在合規前提下找出最適合的資金方案，兼顧核貸速度與風險控管。</p>
+                    </div>
+                </div>
+                <div class="col-md-4 wow animate__fadeInUp" data-wow-delay="0.2s">
+                    <div class="value-card text-center">
+                        <i class="fa-solid fa-bolt"></i>
+                        <div class="h4 fw-bold my-3" style="color: var(--navy);">快速撥款</div>
+                        <p class="text-secondary lh-lg">簡化申請流程、減少繁瑣文件往返，專人全程陪同送件，多數案件最快 3 個工作天即可完成核准並撥款入帳。</p>
+                    </div>
+                </div>
+                <div class="col-md-4 wow animate__fadeInUp" data-wow-delay="0.4s">
+                    <div class="value-card text-center">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <div class="h4 fw-bold my-3" style="color: var(--navy);">彈性還款</div>
+                        <p class="text-secondary lh-lg">依企業現金流狀況規劃還款計畫，提供本息平均攤還、寬限期等多元組合，降低還款壓力、兼顧資金調度彈性。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s06 經營理念 -->
+    <section id="s06">
+        <div class="row g-0">
+            <div class="col-md-5 position-absolute top-0 bottom-0 d-none d-md-flex s06-image">
+                <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                    <circle cx="60" cy="34" r="26"/>
+                    <path d="M60 68c-26 0-42 22-42 64v88h84v-88c0-42-16-64-42-64z"/>
+                    <circle cx="200" cy="34" r="26"/>
+                    <path d="M200 68c-26 0-42 22-42 64v88h84v-88c0-42-16-64-42-64z"/>
+                    <path d="M102 150l28-10 28 10-10 14-18-6-18 6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row justify-content-end">
+                <div class="col-md-7 py-5 s06-content">
+                    <div class="text-center mb-4">
+                        <span class="section-subtitle">OUR PHILOSOPHY</span>
+                        <div class="h2 section-title">誠信經營・普惠金融</div>
+                        <div class="section-line mx-auto-line"></div>
+                    </div>
+                    <p class="s06-description">
+                        資金融通不只是數字的往來，更是陪伴每一家企業跨越難關、掌握成長契機的過程。盛世企業融資秉持「誠信透明、專業把關、普惠金融」的核心理念，持續精進服務品質，打造公平且友善的融資環境。
+                        我們深信每一家企業都有其獨特的價值與潛力，因此透過專業顧問團隊、多元資金來源與完善的風險評估機制，協助客戶在合理成本下取得所需資金。
+                        <br><br>
+                        面對快速變動的市場環境，我們不斷優化審核流程、導入數位化工具，讓申貸不再曠日費時。從第一次諮詢到撥款入帳，我們以透明溝通陪伴每一步，持續以專業與熱忱，為企業主開創更穩健的資金未來。
+                    </p>
+                    <div class="text-center text-md-start mt-4">
+                        <a href="#s08" class="btn btn-gold px-4 py-2">探索資金方案<span class="ms-2">→</span></a>
+                    </div>
+                    <div class="row mt-5 g-4">
+                        <div class="col-md-6 reveal-up">
+                            <div class="s06-card h-100">
+                                <div class="s06-card-number">01</div>
+                                <div class="h5 s06-card-title">誠信透明・合規經營</div>
+                                <p>所有方案皆明列利率、費用與還款條件，不收取不合理手續費，合法立案並接受主管機關監督，讓客戶安心申辦。</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 reveal-up">
+                            <div class="s06-card h-100">
+                                <div class="s06-card-number">02</div>
+                                <div class="h5 s06-card-title">數位創新・普惠金融</div>
+                                <p>結合數位審核工具與多元資金來源，降低申貸門檻，讓更多中小企業都能公平取得成長所需的資金支持。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s07 專業顧問團隊 -->
+    <section id="s07">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-subtitle">OUR PROFESSIONAL TEAM</div>
+                <h2 class="section-title">專業顧問・值得信賴</h2>
+                <div class="section-line mx-auto-line"></div>
+                <p class="text-secondary mt-3">匯集金融與風險管理專業人才，以嚴謹與熱忱陪伴每一位客戶，打造安心的融資體驗。</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6 reveal-up">
+                    <div class="advisor-card">
+                        <div class="advisor-avatar">
+                            <svg class="people-illo" viewBox="0 0 120 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                                <circle cx="60" cy="34" r="28"/>
+                                <path d="M60 70c-28 0-46 24-46 70v80h92v-80c0-46-18-70-46-70z"/>
+                            </svg>
+                            <span class="avatar-badge"><i class="fa-solid fa-chart-line"></i></span>
+                        </div>
+                        <div class="advisor-content">
+                            <div class="advisor-role"><i class="fa-solid fa-chart-line me-2"></i>SENIOR WORKING CAPITAL MANAGER</div>
+                            <h3 class="advisor-name">商業週轉資深經理</h3>
+                            <div class="advisor-line"></div>
+                            <p class="advisor-intro">專精企業週轉金調度與短期資金規劃，協助客戶掌握營運現金流的最佳時機。</p>
+                            <ul class="advisor-skills">
+                                <li><i class="fa-solid fa-circle-check"></i>企業週轉金額度規劃與動撥</li>
+                                <li><i class="fa-solid fa-circle-check"></i>短期資金缺口分析與對策</li>
+                                <li><i class="fa-solid fa-circle-check"></i>現金流預測與調度建議</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 reveal-up">
+                    <div class="advisor-card">
+                        <div class="advisor-avatar">
+                            <svg class="people-illo" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                                <circle cx="60" cy="34" r="28"/>
+                                <path d="M60 70c-28 0-46 24-46 70v80h92v-80c0-46-18-70-46-70z"/>
+                                <rect x="78" y="110" width="30" height="40" rx="2"/>
+                                <rect x="84" y="118" width="18" height="3"/>
+                                <rect x="84" y="128" width="18" height="3"/>
+                            </svg>
+                            <span class="avatar-badge"><i class="fa-solid fa-shield-halved"></i></span>
+                        </div>
+                        <div class="advisor-content">
+                            <div class="advisor-role"><i class="fa-solid fa-magnifying-glass-chart me-2"></i>CHIEF CREDIT OFFICER</div>
+                            <h3 class="advisor-name">授信審查長</h3>
+                            <div class="advisor-line"></div>
+                            <p class="advisor-intro">主導授信審查標準制定，確保每一筆核貸案件在合規與風險可控下完成評估。</p>
+                            <ul class="advisor-skills">
+                                <li><i class="fa-solid fa-circle-check"></i>授信政策與審查標準制定</li>
+                                <li><i class="fa-solid fa-circle-check"></i>信用評等與擔保品鑑價審核</li>
+                                <li><i class="fa-solid fa-circle-check"></i>跨部門風險控管協調</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 reveal-up">
+                    <div class="advisor-card">
+                        <div class="advisor-avatar">
+                            <svg class="people-illo" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                                <circle cx="60" cy="34" r="28"/>
+                                <path d="M60 70c-28 0-46 24-46 70v80h92v-80c0-46-18-70-46-70z"/>
+                                <path d="M96 80c18-10 34-28 40-46l14 8c-8 22-26 44-46 56z"/>
+                            </svg>
+                            <span class="avatar-badge"><i class="fa-solid fa-sitemap"></i></span>
+                        </div>
+                        <div class="advisor-content">
+                            <div class="advisor-role"><i class="fa-solid fa-sitemap me-2"></i>FINANCIAL STRUCTURING ADVISOR</div>
+                            <h3 class="advisor-name">財務結構顧問</h3>
+                            <div class="advisor-line"></div>
+                            <p class="advisor-intro">為企業規劃最適資本結構與融資組合，兼顧成長需求與財務體質穩健。</p>
+                            <ul class="advisor-skills">
+                                <li><i class="fa-solid fa-circle-check"></i>資本結構與融資組合規劃</li>
+                                <li><i class="fa-solid fa-circle-check"></i>多元資金來源整合建議</li>
+                                <li><i class="fa-solid fa-circle-check"></i>財務體質健診與優化方案</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 reveal-up">
+                    <div class="advisor-card">
+                        <div class="advisor-avatar">
+                            <svg class="people-illo" viewBox="0 0 120 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                                <circle cx="60" cy="34" r="28"/>
+                                <path d="M60 70c-28 0-46 24-46 70v80h92v-80c0-46-18-70-46-70z"/>
+                                <rect x="40" y="130" width="40" height="30" rx="3"/>
+                            </svg>
+                            <span class="avatar-badge"><i class="fa-solid fa-industry"></i></span>
+                        </div>
+                        <div class="advisor-content">
+                            <div class="advisor-role"><i class="fa-solid fa-industry me-2"></i>EQUIPMENT FINANCE MANAGER</div>
+                            <h3 class="advisor-name">設備融資經理</h3>
+                            <div class="advisor-line"></div>
+                            <p class="advisor-intro">專注設備、機台與車輛融資承做，協助企業以合理成本完成產能升級。</p>
+                            <ul class="advisor-skills">
+                                <li><i class="fa-solid fa-circle-check"></i>設備與機台融資方案規劃</li>
+                                <li><i class="fa-solid fa-circle-check"></i>動產擔保與鑑價流程協助</li>
+                                <li><i class="fa-solid fa-circle-check"></i>分期年限與還款彈性設計</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s08 資金方案介紹 -->
+    <section id="s08">
+        <div class="s08-image">
+            <svg class="s08-people people-illo" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                <circle cx="60" cy="34" r="28"/>
+                <path d="M60 70c-28 0-46 24-46 70v80h92v-80c0-46-18-70-46-70z"/>
+                <path d="M96 80c18-10 34-28 40-46l14 8c-8 22-26 44-46 56z"/>
+            </svg>
+            <div class="s08-image-content">
+                <i class="fa-solid fa-seedling"></i>
+                <div class="s08-image-title">資金到位<br>成長不停歇</div>
+                <div class="s08-image-line"></div>
+                <p class="text-light">從申請到撥款，<br>讓每一筆資金都成為企業成長的助力。</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7 s08-content">
+                    <div class="mb-4">
+                        <div class="section-subtitle">OUR LOAN PROGRAM</div>
+                        <h2 class="section-title">企業週轉金方案・彈性支應營運需求</h2>
+                        <div class="section-line"></div>
+                    </div>
+                    <p class="s08-description">
+                        因應企業營運週轉需求，我們規劃完整的資金解決方案，結合彈性額度、快速審核與多元還款方式，協助企業主掌握資金調度的主動權。
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="s08-tag"><i class="fa-solid fa-fire me-1"></i>熱門推薦</span>
+                        <span class="s08-tag"><i class="fa-solid fa-shield me-1"></i>免擔保可申請</span>
+                        <span class="s08-tag"><i class="fa-solid fa-bolt me-1"></i>快速核准</span>
+                    </div>
+                    <div class="s08-program-name"><i class="fa-solid fa-landmark me-2"></i>企業週轉金貸款方案</div>
+                    <dl class="row s08-details">
+                        <dt class="col-sm-3"><i class="fa-solid fa-star"></i>方案特色</dt>
+                        <dd class="col-sm-9">免擔保、免保人，結合財務數據快速評估，核准後最快 3 天內完成撥款。</dd>
+
+                        <dt class="col-sm-3"><i class="fa-solid fa-users"></i>適合對象</dt>
+                        <dd class="col-sm-9">設立滿一年以上之中小企業、需短期週轉金或擴充營運資金之企業主。</dd>
+
+                        <dt class="col-sm-3"><i class="fa-solid fa-sack-dollar"></i>貸款額度</dt>
+                        <dd class="col-sm-9"><span class="s08-hours">50～2,000</span>萬元，依營收與信用狀況核定。</dd>
+
+                        <dt class="col-sm-3"><i class="fa-solid fa-calendar-days"></i>還款方式</dt>
+                        <dd class="col-sm-9">本息平均攤還，年限最長可達 7 年，另提供寬限期規劃。</dd>
+
+                        <dt class="col-sm-3"><i class="fa-solid fa-folder-open"></i>所需文件</dt>
+                        <dd class="col-sm-9">
+                            <dl class="row" style="background:var(--bg-soft); border-radius:8px; padding:15px 8px; margin:0;">
+                                <dt class="col-sm-4">基本文件</dt><dd class="col-sm-8">公司登記、負責人身分證明</dd>
+                                <dt class="col-sm-4">財務文件</dt><dd class="col-sm-8">近一年財務報表、近半年對帳單</dd>
+                                <dt class="col-sm-4">其他佐證</dt><dd class="col-sm-8">營業人銷售額申報書、合約佐證文件</dd>
+                            </dl>
+                        </dd>
+                    </dl>
+
+                    <div class="s08-price-box">
+                        <div>
+                            <div class="s08-price-label">企業週轉金方案</div>
+                            <div class="s08-original-price">民間資金成本 8% 起</div>
+                            <div class="s08-price"><span>年利率</span> 2.68 <small>% 起</small></div>
+                            <div class="text-muted small mt-1"><i class="fa-solid fa-circle-info me-1"></i>詳細優惠方案請洽專屬顧問</div>
+                        </div>
+                        <div class="text-center">
+                            <button type="button" class="btn btn-gold px-4 py-2" data-bs-toggle="modal" data-bs-target="#leadModal">
+                                <i class="fa-solid fa-user-plus me-2"></i>立即申請諮詢<i class="fa-solid fa-arrow-right ms-2"></i>
+                            </button>
+                            <div class="text-muted small mt-2">開啟您的穩健資金旅程</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s09 聯絡與申請表單 -->
+    <section id="s09">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-subtitle">GET IN TOUCH</div>
+                <h2 class="section-title">資金需求諮詢</h2>
+                <div class="section-line mx-auto-line"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="map-wrap h-100">
+                        <svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                            <rect width="600" height="420" fill="#eef2f7"/>
+                            <rect x="0" y="178" width="600" height="26" fill="#ffffff"/>
+                            <rect x="0" y="300" width="600" height="18" fill="#ffffff"/>
+                            <rect x="150" y="0" width="22" height="420" fill="#ffffff"/>
+                            <rect x="420" y="0" width="16" height="420" fill="#ffffff"/>
+                            <circle cx="500" cy="100" r="55" fill="#cfe8d6"/>
+                            <path d="M0 260 C120 240 180 290 300 270 C420 250 500 300 600 270" stroke="#bcdcf0" stroke-width="20" fill="none"/>
+                            <rect x="40" y="40" width="80" height="60" rx="4" fill="#dce3ee"/>
+                            <rect x="220" y="40" width="100" height="70" rx="4" fill="#dce3ee"/>
+                            <rect x="460" y="220" width="90" height="60" rx="4" fill="#dce3ee"/>
+                            <rect x="60" y="330" width="70" height="50" rx="4" fill="#dce3ee"/>
+                            <rect x="250" y="330" width="120" height="50" rx="4" fill="#dce3ee"/>
+                            <g transform="translate(300,170)">
+                                <path d="M0 0C-22 0-38 16-38 38c0 28 38 62 38 62s38-34 38-62C38 16 22 0 0 0z" fill="#D4A017"/>
+                                <circle cx="0" cy="36" r="14" fill="#0B2342"/>
+                            </g>
+                            <g transform="translate(300,88)">
+                                <rect x="-96" y="-22" width="192" height="40" rx="10" fill="#0B2342"/>
+                                <text x="0" y="5" text-anchor="middle" fill="#F0C75E" font-size="15" font-weight="700" font-family="'Noto Sans TC', sans-serif">盛世企業融資 總部</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-card">
+                        <div class="h4 fw-bold text-center mb-4" style="color: var(--navy);">線上資金需求申請</div>
+                        <form id="applyForm">
+                            <div class="mb-3">
+                                <label for="apply-company" class="form-label">公司名稱</label>
+                                <input type="text" id="apply-company" class="form-control" required>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label for="apply-name" class="form-label">負責人姓名</label>
+                                    <input type="text" id="apply-name" class="form-control" required>
+                                </div>
+                                <div class="col-6">
+                                    <label for="apply-tax" class="form-label">統一編號</label>
+                                    <input type="text" id="apply-tax" maxlength="8" class="form-control">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="apply-amount" class="form-label">資金需求金額（萬元）</label>
+                                <input type="number" min="50" max="2000" step="50" id="apply-amount" class="form-control" placeholder="例如：300">
+                            </div>
+                            <div class="mb-3">
+                                <select id="apply-city" class="form-select form-select-lg">
+                                    <option value="" selected disabled>---請選擇所在縣市---</option>
+                                    <option>臺北市</option>
+                                    <option>新北市</option>
+                                    <option>桃園市</option>
+                                    <option>臺中市</option>
+                                    <option>臺南市</option>
+                                    <option>高雄市</option>
+                                    <option>新竹市</option>
+                                    <option>其他縣市</option>
+                                </select>
+                            </div>
+                            <div class="text-end mt-4">
+                                <button type="button" class="btn btn-secondary" id="applyResetBtn">清除</button>
+                                <button type="button" class="btn btn-gold" id="applySubmitBtn"><i class="fa-solid fa-paper-plane me-1"></i>送出申請</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s10 客戶見證（原徵才區改版） -->
+    <section id="s10">
+        <div class="container text-center mb-5">
+            <div class="section-subtitle" style="color:var(--gold-light);">CLIENT STORIES</div>
+            <h2 class="section-title" style="color:#fff;">客戶真實見證</h2>
+            <div class="section-line mx-auto-line"></div>
+            <p class="mt-3" style="color:#aebccb;">聽聽這些企業主如何透過盛世企業融資，順利完成資金調度、持續成長茁壯。</p>
+        </div>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal-up">
+                    <div class="testi-card">
+                        <span class="testi-badge">製造業</span>
+                        <p class="testi-quote">「申請流程比想像中快很多，顧問很清楚解釋每個條件，3 天內資金就到位，解決了訂單旺季的週轉壓力。」</p>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="testi-avatar">陳</div>
+                            <div><div class="testi-name">陳先生</div><div class="testi-company">精密零件製造商</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal-up">
+                    <div class="testi-card">
+                        <span class="testi-badge">餐飲業</span>
+                        <p class="testi-quote">「展店資金一直是最大挑戰，盛世協助我們規劃分階段動撥，還款方式也很有彈性，大幅減輕經營負擔。」</p>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="testi-avatar">林</div>
+                            <div><div class="testi-name">林小姐</div><div class="testi-company">連鎖餐飲品牌</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal-up">
+                    <div class="testi-card">
+                        <span class="testi-badge">電商貿易</span>
+                        <p class="testi-quote">「應收帳款融資方案真的解決了帳期長的痛點，現金流變得順暢許多，可以更放心接大單。」</p>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="testi-avatar">王</div>
+                            <div><div class="testi-name">王先生</div><div class="testi-company">跨境電商貿易商</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal-up">
+                    <div class="testi-card">
+                        <span class="testi-badge">科技業</span>
+                        <p class="testi-quote">「設備融資方案讓我們順利添購新產線設備，顧問團隊專業且有耐心，整個過程非常透明放心。」</p>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="testi-avatar">張</div>
+                            <div><div class="testi-name">張總</div><div class="testi-company">智慧製造科技公司</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <button class="btn btn-gold px-4 py-2" data-bs-toggle="modal" data-bs-target="#leadModal">
+                    <i class="fa-solid fa-arrow-trend-up me-2"></i>立即諮詢，讓資金助力您的成長
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- s11 footer -->
+    <section id="s11">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-md-4">
+                    <div class="fw-bold text-white"><i class="fa-solid fa-building-columns me-2" style="color:var(--gold);"></i>盛世企業融資股份有限公司</div>
+                    <div class="text-secondary small mt-1">台中市西屯區和平路168號｜0800-888-666</div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <ul class="nav justify-content-center">
+                        <li class="nav-item"><a class="nav-link" href="#">隱私權政策</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">服務條款</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">常見問題</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-md-end text-secondary small">© 2026 盛世企業融資 版權所有</div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.08);">
+            <p class="footer-disclaimer mb-0">
+                ＊本網站內容為資金方案廣告參考資訊，實際核准額度、利率及條件，依本公司及往來金融機構審核結果為準，申貸前請審慎評估自身還款能力與財務規劃。
+                盛世企業融資為合法立案之融資顧問公司，絕不以任何名義要求申貸人先行匯款作為核貸條件，如遇可疑情形請立即向警方或 165 反詐騙諮詢專線查證。
+            </p>
+        </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="js/sweetalert2@11.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // ---- WOW.js 進場動畫（第一種動畫方式） ----
+            new WOW({ live: true }).init();
+
+            // ---- 導覽列滾動變化（第二種動畫手法：scroll 監聽） ----
+            var navSection = document.getElementById('s02');
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 60) {
+                    navSection.style.boxShadow = '0 6px 24px rgba(0,0,0,0.3)';
+                } else {
+                    navSection.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+                }
+            });
+
+            // ---- reveal-up 滾動淡入（第三種動畫手法：IntersectionObserver，不依賴 wow.js） ----
+            var revealEls = document.querySelectorAll('.reveal-up');
+            var revealIO = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealIO.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            revealEls.forEach(function (el) { revealIO.observe(el); });
+
+            // ---- counterUp2 數字動畫（數字啟動方式 1） ----
+            var counterUp = window.counterUp.default;
+            var counterIds = ['.counter01', '.counter02', '.counter03', '.counter04'];
+            var counterIO = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    var el = entry.target;
+                    if (entry.isIntersecting && !el.classList.contains('is-counted')) {
+                        counterUp(el, { duration: 1600, delay: 16 });
+                        el.classList.add('is-counted');
+                    }
+                });
+            }, { threshold: 1 });
+            counterIds.forEach(function (sel) {
+                var el = document.querySelector(sel);
+                if (el) counterIO.observe(el);
+            });
+
+            // ---- 圓環進度數字動畫（數字啟動方式 2：SVG stroke-dashoffset + 文字跑數） ----
+            var gaugeIO = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    var circle = entry.target;
+                    if (circle.classList.contains('is-gauged')) return;
+                    circle.classList.add('is-gauged');
+                    var pct = parseInt(circle.getAttribute('data-pct'), 10);
+                    var circumference = 339;
+                    var offset = circumference - (circumference * pct / 100);
+                    requestAnimationFrame(function () {
+                        circle.style.strokeDashoffset = offset;
+                    });
+                    var textEl = circle.parentElement.querySelector('.gauge-value');
+                    var start = 0;
+                    var startTime = null;
+                    function step(ts) {
+                        if (!startTime) startTime = ts;
+                        var progress = Math.min((ts - startTime) / 1800, 1);
+                        var current = Math.floor(progress * pct);
+                        textEl.textContent = current + '%';
+                        if (progress < 1) requestAnimationFrame(step);
+                        else textEl.textContent = pct + '%';
+                    }
+                    requestAnimationFrame(step);
+                    gaugeIO.unobserve(circle);
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.gauge-fg').forEach(function (c) { gaugeIO.observe(c); });
+
+            // ---- 翻牌數字動畫（數字啟動方式 3：flip digit，首頁已核准件數） ----
+            function animateFlipNumber(containerId, target) {
+                var container = document.getElementById(containerId);
+                if (!container) return;
+                var digitsStr = String(target).padStart(3, '0').split('');
+                var digitEls = container.querySelectorAll('.flip-digit span');
+                digitsStr.forEach(function (d, i) {
+                    var el = digitEls[i];
+                    if (!el) return;
+                    var current = 0;
+                    var timer = setInterval(function () {
+                        current++;
+                        var val = current % 10;
+                        el.textContent = val;
+                        el.style.transform = 'translateY(-2px)';
+                        setTimeout(function () { el.style.transform = 'translateY(0)'; }, 120);
+                        if (current >= 18 + parseInt(d, 10)) {
+                            clearInterval(timer);
+                            el.textContent = d;
+                        }
+                    }, 70 + i * 15);
+                });
+            }
+            setTimeout(function () { animateFlipNumber('heroFlip', 128); }, 600);
+
+            // ---- 貸款試算機（彈跳表單互動） ----
+            var amountEl = document.getElementById('calcAmount');
+            var yearsEl = document.getElementById('calcYears');
+            var rateEl = document.getElementById('calcRate');
+            var amountLabel = document.getElementById('calcAmountLabel');
+            var yearsLabel = document.getElementById('calcYearsLabel');
+            var rateLabel = document.getElementById('calcRateLabel');
+            var monthlyEl = document.getElementById('calcMonthly');
+            var totalEl = document.getElementById('calcTotal');
+
+            function formatNumber(n) {
+                return Math.round(n).toLocaleString('zh-TW');
+            }
+
+            function updateCalc() {
+                var principal = parseFloat(amountEl.value) * 10000;
+                var years = parseFloat(yearsEl.value);
+                var annualRate = parseFloat(rateEl.value) / 100;
+                var months = years * 12;
+                var monthlyRate = annualRate / 12;
+                var payment;
+                if (monthlyRate === 0) {
+                    payment = principal / months;
+                } else {
+                    payment = principal * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+                }
+                amountLabel.textContent = amountEl.value;
+                yearsLabel.textContent = yearsEl.value;
+                rateLabel.textContent = rateEl.value;
+                monthlyEl.textContent = formatNumber(payment);
+                totalEl.textContent = formatNumber(payment * months) + ' 元';
+            }
+            [amountEl, yearsEl, rateEl].forEach(function (el) {
+                if (el) el.addEventListener('input', updateCalc);
+            });
+            updateCalc();
+
+            // ---- 表單送出提示（SweetAlert2 彈跳提示） ----
+            var leadSubmitBtn = document.getElementById('leadSubmitBtn');
+            if (leadSubmitBtn) {
+                leadSubmitBtn.addEventListener('click', function () {
+                    var form = document.getElementById('leadForm');
+                    if (!form.checkValidity()) { form.reportValidity(); return; }
+                    var modalEl = document.getElementById('leadModal');
+                    bootstrap.Modal.getInstance(modalEl).hide();
+                    Swal.fire({
+                        icon: 'success',
+                        title: '諮詢需求已送出！',
+                        text: '專屬顧問將於 1 個工作天內與您聯繫，感謝您的申請。',
+                        confirmButtonColor: '#D4A017'
+                    });
+                });
+            }
+
+            var applySubmitBtn = document.getElementById('applySubmitBtn');
+            if (applySubmitBtn) {
+                applySubmitBtn.addEventListener('click', function () {
+                    var company = document.getElementById('apply-company').value;
+                    var name = document.getElementById('apply-name').value;
+                    if (!company || !name) {
+                        Swal.fire({ icon: 'warning', title: '請完整填寫公司名稱與負責人姓名', confirmButtonColor: '#0B2342' });
+                        return;
+                    }
+                    Swal.fire({
+                        icon: 'success',
+                        title: '申請已送出！',
+                        text: '我們已收到您的資金需求申請，將盡快安排專人聯繫。',
+                        confirmButtonColor: '#D4A017'
+                    });
+                });
+            }
+
+            var applyResetBtn = document.getElementById('applyResetBtn');
+            if (applyResetBtn) {
+                applyResetBtn.addEventListener('click', function () {
+                    document.getElementById('applyForm').reset();
+                });
+            }
+
+        });
+    </script>
+</body>
+
+</html>
